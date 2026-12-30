@@ -1,0 +1,20 @@
+# Deploy: docker compose up -d --build   (secrets come from .env, see .env.example)
+name: ices
+
+services:
+  ices:
+    build: .
+    image: gbsfm-ices:latest
+    container_name: ices
+    restart: always
+    env_file: .env
+    volumes:
+      - /srv/dongs:/srv/music
+    ports:
+      - "8000:8000"   # Icecast (listeners, proxied by caddy)
+      - "8889:8889"   # Liquidsoap harbor (live DJs)
+
+networks:
+  default:
+    name: gbsfm
+    external: true
