@@ -1,3 +1,8 @@
 .env
 *.env
 !.env.example
+# build output of liquidsoap-build/build.sh: only the extension list is tracked
+dist/*
+!dist/extensions.json
+liquidsoap-build/build.log
+*.swp
