@@ -30,6 +30,7 @@ Live shows are recorded to `/srv/music/liveshows/`.
 git clone https://github.com/ScuttleSE/gbsfm_ices.git ~/repos/gbsfm_ices
 cd ~/repos/gbsfm_ices
 cp .env.example .env && chmod 600 .env   # then fill in the values
+liquidsoap-build/build.sh                # builds dist/liquidsoap_*.deb (~10 min)
 docker compose up -d --build
 ```
 
@@ -61,6 +62,15 @@ A watchdog retries every 30 seconds if the queue runs empty.
 
 ## Upgrading Liquidsoap
 
-Change the `FROM savonet/liquidsoap:vX.Y.Z` tag, rebuild, and check the script with
-`docker run --rm --entrypoint liquidsoap gbsfm-ices:latest --check /app/ices.liq`.
+Liquidsoap is our own build against Debian's FFmpeg (for tracker modules), made by
+`liquidsoap-build/build.sh` into `dist/`. See `FORMATS.md` for details.
+
+```sh
+cd liquidsoap-build && ./build.sh 2.4.8     # ~10 min cold; only replaces dist/ on success
+cd .. && docker compose up -d --build
+```
+
+A fresh clone has no `dist/` (it is not in git): run `liquidsoap-build/build.sh` before the
+first `docker compose up -d --build`.
+The runtime image runs `liquidsoap --check` on `ices.liq` while it builds.
 When you test, do not let a test container call the real `/next/`. Set `NEXT_URL` to a stub.

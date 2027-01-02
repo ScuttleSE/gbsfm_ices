@@ -1,0 +1,44 @@
+# Categories for the website's list of playable file extensions.
+#
+# The build asks Liquidsoap which extensions it hands to FFmpeg, then sorts each one into
+# the first [section] below that lists it. [exclude] is left out of the output (video,
+# subtitles, images, playlists). Extensions not listed anywhere go to "Other" and are
+# printed in the build log, so new ones from a Liquidsoap upgrade can be sorted in here.
+#
+# Output: ../dist/extensions.json (by category, in this file's order) and
+#         ../dist/extensions.txt  (flat, one per line).
+# Separate extensions with spaces or newlines; '#' starts a comment.
+
+[Common audio]
+mp3 mp2 mpa m2a flac wav w64 aif aiff aifc au ogg oga opus spx m4a m4b aac adts latm
+loas ac3 eac3 dts dtshd thd mlp wma asf ape mac mpc wv tta tak shn voc sox ircam pcm mka
+
+[Old and odd formats]
+ra ram rm vqf oma omg aa3
+
+[Video files (audio track is played)]
+mp4 webm
+
+[Tracker modules]
+669 amf ams dbm digi dmf dsm dtm far gdm ice imf it j2b m15 mdl med mmcmp mo3 mod mods
+mptm mt2 mtm nst okt plm psm pt36 ptm s3m sfx sfx2 st26 stk stm stp ult umx wow xm xpk
+
+[Game audio]
+adx ads afc aix apm ast aud bcstm bfstm binka brstm cdata cvg dtk fsb fwse genh hca mca
+msf mtaf musx rsd ss2 svag vag vpk xvag
+
+[Speech and telephony]
+722 g722 g723_1 g729 bit gsm amr sln lbc msbc sbc c2 dss pvf sph nist
+
+[exclude]
+# video
+264 265 3g2 3gp a64 A64 amv avi avs avs2 bmv cavs cdxl cif cpk dav dif dnxhd dnxhr drc dv dvd
+f4v flm flv gxf h261 h263 h264 h265 hevc ifv imx ipu ivf ivr kux lvf m1v m2t m2ts m2v
+m4v mj2 mjpeg mjpg mk3d mkv mov moflex mpeg mpg mts mvi mxf mxg nut obu ogv psp qcif
+rcv rgb roq sdr2 ser str swf ts ty ty+ v210 vb vc1 vc2 viv vob wmv wtv xmv y4m yop yuv
+# subtitles, lyrics, text
+aqt ass idx jss lrc mcc mks mpl2 pjs rt sami scc smi srt ssa stl sub sup ttml txt vtt xml
+# images
+apng cdg fits gif ico
+# playlists, manifests, metadata
+dat ffmeta ism isma ismv m3u8 mpd

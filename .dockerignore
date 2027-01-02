@@ -4,3 +4,8 @@
 README.md
 docker-compose.yml
 test/
+# only dist/liquidsoap_*.deb is needed
+liquidsoap-build/
+dist/previous/
+dist/.new/
+*.swp
