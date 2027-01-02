@@ -1,0 +1,9 @@
+[
+  {"category": "Common audio", "extensions": ["aac", "ac3", "adts", "aif", "aifc", "aiff", "ape", "asf", "au", "dts", "dtshd", "eac3", "flac", "ircam", "latm", "loas", "m2a", "m4a", "m4b", "mac", "mka", "mlp", "mp2", "mp3", "mpa", "mpc", "oga", "ogg", "opus", "pcm", "shn", "sox", "spx", "tak", "thd", "tta", "voc", "w64", "wav", "wma", "wv"]},
+  {"category": "Old and odd formats", "extensions": ["aa3", "oma", "omg", "ra", "ram", "rm", "vqf"]},
+  {"category": "Video files (audio track is played)", "extensions": ["mp4", "webm"]},
+  {"category": "Tracker modules", "extensions": ["669", "amf", "ams", "dbm", "digi", "dmf", "dsm", "dtm", "far", "gdm", "ice", "imf", "it", "j2b", "m15", "mdl", "med", "mmcmp", "mo3", "mod", "mods", "mptm", "mt2", "mtm", "nst", "okt", "plm", "psm", "pt36", "ptm", "s3m", "sfx", "sfx2", "st26", "stk", "stm", "stp", "ult", "umx", "wow", "xm", "xpk"]},
+  {"category": "Game audio", "extensions": ["ads", "adx", "afc", "aix", "apm", "ast", "aud", "bcstm", "bfstm", "binka", "brstm", "cdata", "cvg", "dtk", "fsb", "fwse", "genh", "hca", "mca", "msf", "mtaf", "musx", "rsd", "ss2", "svag", "vag", "vpk", "xvag"]},
+  {"category": "Speech and telephony", "extensions": ["722", "amr", "bit", "c2", "dss", "g722", "g723_1", "g729", "gsm", "lbc", "msbc", "nist", "pvf", "sbc", "sln", "sph"]},
+  {"category": "Other", "extensions": ["302", "aa", "aax", "acm", "adf", "adp", "aea", "apl", "aptx", "aptxhd", "avr", "calf", "cgi", "chk", "daud", "fap", "idf", "mmf", "mms", "nsp", "paf", "rco", "rso", "sbg", "sds", "sdx", "sf", "sga", "son", "spdif", "svs", "tco", "tun", "v", "vqe", "vql", "wsd", "xl"]}
+]
