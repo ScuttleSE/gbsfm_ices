@@ -9,10 +9,11 @@ USER root
 
 # icecast2: the streaming server
 # python3-pymysql: pure-Python MySQL client for the DJ password check (no compiler needed)
+# ffmpeg: system FFmpeg with libopenmpt, used by ices.liq to decode tracker modules and .ram
 # gettext-base: envsubst, used to render icecast.xml from the template at startup
 RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-      icecast2 python3 python3-pymysql gettext-base ca-certificates \
+      icecast2 ffmpeg python3 python3-pymysql gettext-base ca-certificates \
  && rm -rf /var/lib/apt/lists/* \
  # Liquidsoap runs as uid 1000 so it can write to /srv/music/liveshows (owned by 1000 on the host)
  && useradd --uid 1000 --user-group --no-create-home --home-dir /app --shell /usr/sbin/nologin liq \
