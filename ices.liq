@@ -12,6 +12,21 @@ settings.log.file := false
 settings.log.stdout := true
 settings.log.level := 3
 
+# The FFmpeg built into the savonet Liquidsoap binary has no libopenmpt, so it cannot
+# read tracker modules (and fails on RealAudio .ram). Convert those to a temporary WAV
+# with the system ffmpeg (Debian's, which has libopenmpt) when the request is resolved.
+# The WAV is deleted after the track. Everything else uses the built-in decoder.
+# (Alpine's liquidsoap .apk links the system FFmpeg and would make this unnecessary,
+# but as of 2027-01 it needs Alpine edge + testing.)
+decoder.add(name="SYSFFMPEG", description="Formats the bundled FFmpeg lacks, via system ffmpeg",
+  file_extensions=["ram","mod","s3m","xm","it","mptm","stm","669","mtm","med","okt","far","ult","umx"],
+  fun (~rlog, ~maxtime:_, f) -> begin
+    o = file.temp("sysffmpeg", ".wav")
+    r = process.run(timeout=60., "/usr/bin/ffmpeg -nostdin -loglevel error -y -i #{process.quote(f)} -vn -c:a pcm_s16le #{process.quote(o)}")
+    if r.status == "exit" and r.status.code == 0 then o.{temporary=true}
+    else rlog("system ffmpeg failed: #{r.stderr}") file.remove(o) null end
+  end)
+
 icecast_password = environment.get("ICECAST_SOURCE_PASSWORD")
 
 # Ask gbs.fm for the next song. Each call ADVANCES the website's playlist
